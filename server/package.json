@@ -1,0 +1,17 @@
+{
+  "name": "tokenlens-server",
+  "version": "1.0.0",
+  "description": "Local server that reads ~/.claude/projects/ JSONL files and serves usage data for the TokenLens Chrome extension.",
+  "main": "index.js",
+  "bin": {
+    "tokenlens-server": "./index.js"
+  },
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": ["claude", "anthropic", "usage", "tokenlens"],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

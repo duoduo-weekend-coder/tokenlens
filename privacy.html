@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TokenLens – Privacy Policy</title>
+  <style>
+    body { max-width: 600px; margin: 40px auto; padding: 0 24px; font-family: -apple-system, sans-serif; font-size: 14px; line-height: 1.7; color: #1a1a1a; }
+    h1 { font-size: 22px; margin-bottom: 8px; }
+    h2 { font-size: 15px; margin: 24px 0 8px; }
+    p, ul { margin-bottom: 12px; color: #333; }
+    ul { padding-left: 20px; }
+    .updated { color: #888; font-size: 12px; margin-bottom: 24px; }
+  </style>
+</head>
+<body>
+  <h1>Privacy Policy</h1>
+  <p class="updated">Last updated: April 2025</p>
+
+  <p>TokenLens is a Chrome extension that helps you monitor your AI API usage. This policy explains what data is collected and how it is handled.</p>
+
+  <h2>Data We Collect</h2>
+  <p>TokenLens stores only the API keys you choose to enter. These are saved using Chrome's built-in <code>chrome.storage.local</code> API, which stores data on your device only and never syncs to any external server — including Google's.</p>
+
+  <h2>Data We Do NOT Collect</h2>
+  <ul>
+    <li>We do not collect, transmit, or store any data on external servers.</li>
+    <li>We do not have servers. TokenLens has no backend.</li>
+    <li>Your API keys never leave your browser, except for direct requests to the respective AI provider's API (OpenAI, Anthropic, Google, Moonshot AI).</li>
+    <li>We do not use analytics or tracking of any kind.</li>
+  </ul>
+
+  <h2>API Requests</h2>
+  <p>When you click Refresh, TokenLens makes direct HTTPS requests from your browser to the following domains to validate your keys and fetch usage data:</p>
+  <ul>
+    <li>api.openai.com</li>
+    <li>api.anthropic.com</li>
+    <li>generativelanguage.googleapis.com</li>
+    <li>api.moonshot.cn</li>
+  </ul>
+  <p>These requests are identical to what you would make directly using the providers' APIs. No third party is involved.</p>
+
+  <h2>Open Source</h2>
+  <p>TokenLens is open source. You can review the full source code at <a href="https://github.com/duoduo-weekend-coder/tokenlens">github.com/duoduo-weekend-coder/tokenlens</a>.</p>
+
+  <h2>Contact</h2>
+  <p>Questions? Open an issue on GitHub.</p>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TokenLens – Settings</title>
+  <link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="logo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="3" fill="#a78bfa"/>
+          <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2z" stroke="#a78bfa" stroke-width="1.5" fill="none"/>
+          <path d="M12 7v2M12 15v2M7 12H5M19 12h-2" stroke="#a78bfa" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="logo-text">TokenLens</span>
+      </div>
+      <p class="header-sub">API keys are stored locally in Chrome and never leave your browser.</p>
+    </header>
+
+    <main class="main">
+      <form id="settings-form">
+
+        <section class="section">
+          <div class="section-label">
+            <div class="provider-dot" style="background:#10a37f"></div>
+            OpenAI
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="key_openai">API Key</label>
+            <div class="input-wrap">
+              <input type="password" id="key_openai" name="key_openai"
+                placeholder="sk-..." autocomplete="off" spellcheck="false" />
+              <button type="button" class="toggle-vis" data-target="key_openai" title="Toggle visibility">
+                <svg class="eye-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <p class="field-hint">Used to validate key and fetch today's token usage.</p>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-label">
+            <div class="provider-dot" style="background:#d97706"></div>
+            Anthropic
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="key_anthropic">API Key</label>
+            <div class="input-wrap">
+              <input type="password" id="key_anthropic" name="key_anthropic"
+                placeholder="sk-ant-..." autocomplete="off" spellcheck="false" />
+              <button type="button" class="toggle-vis" data-target="key_anthropic" title="Toggle visibility">
+                <svg class="eye-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <p class="field-hint">Used to validate key. Anthropic usage data is available in the Console.</p>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-label">
+            <div class="provider-dot" style="background:#4285f4"></div>
+            Gemini
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="key_gemini">API Key</label>
+            <div class="input-wrap">
+              <input type="password" id="key_gemini" name="key_gemini"
+                placeholder="AIza..." autocomplete="off" spellcheck="false" />
+              <button type="button" class="toggle-vis" data-target="key_gemini" title="Toggle visibility">
+                <svg class="eye-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <p class="field-hint">Google AI Studio API key. Usage data available in AI Studio.</p>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-label">
+            <div class="provider-dot" style="background:#6366f1"></div>
+            Kimi (Moonshot)
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="key_kimi">API Key</label>
+            <div class="input-wrap">
+              <input type="password" id="key_kimi" name="key_kimi"
+                placeholder="sk-..." autocomplete="off" spellcheck="false" />
+              <button type="button" class="toggle-vis" data-target="key_kimi" title="Toggle visibility">
+                <svg class="eye-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <p class="field-hint">Moonshot AI API key. Usage data available in the Kimi Console.</p>
+          </div>
+        </section>
+
+        <div class="form-actions">
+          <div class="save-status" id="save-status"></div>
+          <button type="submit" class="save-btn">Save</button>
+        </div>
+      </form>
+    </main>
+
+    <footer class="page-footer">
+      <a href="https://github.com/duoduo-weekend-coder/tokenlens" target="_blank" rel="noopener">
+        GitHub
+      </a>
+      <span>·</span>
+      <span>TokenLens v1.0.0</span>
+      <span>·</span>
+      <a href="privacy.html" target="_blank">Privacy Policy</a>
+    </footer>
+  </div>
+
+  <script src="settings.js"></script>
+</body>
+</html>
