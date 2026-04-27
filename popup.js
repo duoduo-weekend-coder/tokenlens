@@ -229,19 +229,21 @@ async function checkProvider(provider, apiKey, states, render) {
   states[id] = { status: 'checking', session: null, keyStatus: null, keyUsage: null, apiKey };
   render();
 
-  const [sessionResult, keyResult] = await Promise.allSettled([
+  const [sessionResult, validResult, usageResult] = await Promise.allSettled([
     module.fetchFromSession(),
-    apiKey ? Promise.all([module.validateKey(apiKey), module.fetchUsage(apiKey)]) : Promise.resolve(null),
+    apiKey ? module.validateKey(apiKey) : Promise.resolve(null),
+    apiKey ? module.fetchUsage(apiKey)  : Promise.resolve(null),
   ]);
 
-  const session  = sessionResult.status === 'fulfilled' ? sessionResult.value : null;
-  const keyData  = keyResult.status === 'fulfilled' ? keyResult.value : null;
+  const session = sessionResult.status === 'fulfilled' ? sessionResult.value : null;
+  const valid   = validResult.status   === 'fulfilled' ? validResult.value   : false;
+  const usage   = usageResult.status   === 'fulfilled' ? usageResult.value   : null;
 
   states[id] = {
     status:    'done',
     session,
-    keyStatus: apiKey ? (keyData?.[0] ? 'ok' : 'error') : null,
-    keyUsage:  keyData?.[1] ?? null,
+    keyStatus: apiKey ? (valid ? 'ok' : 'error') : null,
+    keyUsage:  usage,
     apiKey,
   };
   render();

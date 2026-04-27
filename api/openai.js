@@ -62,24 +62,32 @@ function readCodexLimits() {
 // --- API key-based ---
 
 export async function validateKey(apiKey) {
-  const res = await fetch(`${OPENAI_BASE}/models`, {
-    headers: { Authorization: `Bearer ${apiKey}` },
-  });
-  return res.ok;
+  try {
+    const res = await fetch(`${OPENAI_BASE}/models`, {
+      headers: { Authorization: `Bearer ${apiKey}` },
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
 }
 
 export async function fetchUsage(apiKey) {
-  const today = new Date().toISOString().split('T')[0];
-  const res = await fetch(`${OPENAI_BASE}/usage?date=${today}`, {
-    headers: { Authorization: `Bearer ${apiKey}` },
-  });
-  if (!res.ok) return { todayTokens: null };
-  const data = await res.json();
-  const todayTokens = (data.data || []).reduce(
-    (sum, d) => sum + (d.n_context_tokens_total || 0) + (d.n_generated_tokens_total || 0),
-    0
-  );
-  return { todayTokens };
+  try {
+    const today = new Date().toISOString().split('T')[0];
+    const res = await fetch(`${OPENAI_BASE}/usage?date=${today}`, {
+      headers: { Authorization: `Bearer ${apiKey}` },
+    });
+    if (!res.ok) return { todayTokens: null };
+    const data = await res.json();
+    const todayTokens = (data.data || []).reduce(
+      (sum, d) => sum + (d.n_context_tokens_total || 0) + (d.n_generated_tokens_total || 0),
+      0
+    );
+    return { todayTokens };
+  } catch {
+    return { todayTokens: null };
+  }
 }
 
 export const DASHBOARD_LINKS = [
